@@ -513,9 +513,6 @@ table.clinical-table th { background: var(--surface-alt); font-weight: 700; font
           >
           <span class="search-hint">/</span>
         </div>
-        <a id="companionNavLink" class="companion-link" href="./Aide_Clinique_Implantologie.html" title="Basculer vers le module Risques Médicaux & Implantologie">
-          Risques Implantologie ↗
-        </a>
         <button id="themeToggle" class="icon-btn" type="button" title="Basculer thème clair / sombre" aria-label="Basculer thème clair ou sombre">
           <span>◐</span>
         </button>
@@ -1744,11 +1741,6 @@ function renderPrescription() {
     <div class="result-actions">
       <button id="copyRxBtn" class="btn-primary" type="button">Copier ordonnance / fiche</button>
       <button id="printRxBtn" class="btn-secondary" type="button">Imprimer / PDF</button>
-      ${res.companionAction ? `
-        <a class="btn-secondary" href="${escapeHtml(resolveCompanionUrl({ node: terrainToImplantNode(res.terrain) }))}">
-          ${escapeHtml(res.companionAction.label)} ↗
-        </a>
-      ` : ''}
     </div>
   `;
 
@@ -2047,7 +2039,6 @@ function initEvents() {
     safeSetStorage('implanto-theme', next);
   });
 
-  document.getElementById('companionNavLink').href = resolveCompanionUrl({});
 }
 
 initEvents();

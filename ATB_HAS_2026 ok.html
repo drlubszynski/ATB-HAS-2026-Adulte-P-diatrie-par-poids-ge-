@@ -735,15 +735,6 @@ table.clinical-table th { color: var(--accent); }
 
 .pages-menu > summary::-webkit-details-marker { display: none; }
 .pages-menu > summary:hover, .pages-menu[open] > summary { background: rgba(255, 255, 255, 0.15); }
-.pages-current {
-  max-width: 11rem;
-  overflow: hidden;
-  color: var(--brand-lime);
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .pages-chevron { transition: transform 160ms ease; }
 .pages-menu[open] .pages-chevron { transform: rotate(180deg); }
 .pages-menu summary:focus-visible {
@@ -769,7 +760,7 @@ table.clinical-table th { color: var(--accent); }
 
 .pages-summary { margin: 0; padding: 9px 10px; color: var(--text-muted); font-size: 0.82rem; }
 .pages-options { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.pages-option, .pages-current-option {
+.pages-option {
   display: block;
   padding: 9px 10px;
   border-radius: 7px;
@@ -779,8 +770,7 @@ table.clinical-table th { color: var(--accent); }
   overflow-wrap: anywhere;
 }
 .pages-option:hover { color: var(--accent); background: var(--accent-soft); }
-.pages-current-option { color: var(--accent); font-weight: 800; }
-.pages-option small, .pages-current-option small {
+.pages-option small {
   display: block;
   margin-top: 3px;
   color: var(--text-muted);
@@ -788,7 +778,6 @@ table.clinical-table th { color: var(--accent); }
   font-weight: 400;
   line-height: 1.4;
 }
-.pages-current-option small { color: var(--accent); }
 .pages-message { margin: 0; padding: 9px 10px; color: var(--text-muted); font-size: 0.84rem; }
 .pages-retry {
   display: inline-flex;
@@ -855,7 +844,6 @@ table.clinical-table th { color: var(--accent); }
       <details class="pages-menu">
         <summary aria-controls="pagesDropdown">
           Mes pages
-          <span id="currentPageName" class="pages-current" hidden></span>
           <span class="pages-chevron" aria-hidden="true">⌄</span>
         </summary>
         <div id="pagesDropdown" class="pages-dropdown" aria-live="polite" aria-busy="true">
@@ -2074,11 +2062,6 @@ function renderPrescription() {
     <div class="result-actions">
       <button id="copyRxBtn" class="btn-primary" type="button">Copier ordonnance / fiche</button>
       <button id="printRxBtn" class="btn-secondary" type="button">Imprimer / PDF</button>
-      ${res.companionAction ? `
-        <a class="btn-secondary" href="${escapeHtml(resolveCompanionUrl({ node: terrainToImplantNode(res.terrain) }))}">
-          ${escapeHtml(res.companionAction.label)} ↗
-        </a>
-      ` : ''}
     </div>
   `;
 
@@ -2394,7 +2377,6 @@ renderPrescription();
   const username = 'drlubszynski';
   const pageSize = 100;
   const pagesDropdown = document.getElementById('pagesDropdown');
-  const currentPageName = document.getElementById('currentPageName');
 
   function getPageUrl(repository) {
     if (typeof repository.homepage === 'string') {
@@ -2461,14 +2443,13 @@ renderPrescription();
 
   function renderPages(pages) {
     const currentPage = findCurrentPage(pages);
-    currentPageName.textContent = currentPage?.name ?? '';
-    currentPageName.hidden = !currentPage;
+    const otherPages = pages.filter((page) => page !== currentPage);
     pagesDropdown.replaceChildren();
 
-    if (pages.length === 0) {
+    if (otherPages.length === 0) {
       const message = document.createElement('p');
       message.className = 'pages-message';
-      message.textContent = 'Aucune page publique disponible.';
+      message.textContent = 'Aucune autre page publique disponible.';
       pagesDropdown.append(message);
       return;
     }
@@ -2478,41 +2459,21 @@ renderPrescription();
 
     const summary = document.createElement('p');
     summary.className = 'pages-summary';
-    summary.textContent = `${pages.length} page${pages.length > 1 ? 's' : ''} publique${pages.length > 1 ? 's' : ''} détectée${pages.length > 1 ? 's' : ''}.`;
+    summary.textContent = `${otherPages.length} autre${otherPages.length > 1 ? 's' : ''} page${otherPages.length > 1 ? 's' : ''} publique${otherPages.length > 1 ? 's' : ''} détectée${otherPages.length > 1 ? 's' : ''}.`;
     pagesDropdown.append(summary);
 
-    const orderedPages = currentPage
-      ? [currentPage, ...pages.filter((page) => page !== currentPage)]
-      : pages;
-
-    orderedPages.forEach((page) => {
+    otherPages.forEach((page) => {
       const item = document.createElement('li');
-      if (page === currentPage) {
-        const current = document.createElement('span');
-        current.className = 'pages-current-option';
-        current.setAttribute('aria-current', 'page');
-        current.textContent = page.name;
-        if (page.description) {
-          const description = document.createElement('small');
-          description.textContent = page.description;
-          current.append(description);
-        }
-        const label = document.createElement('small');
-        label.textContent = 'Page actuelle';
-        current.append(label);
-        item.append(current);
-      } else {
-        const link = document.createElement('a');
-        link.className = 'pages-option';
-        link.href = page.url;
-        link.textContent = page.name;
-        if (page.description) {
-          const description = document.createElement('small');
-          description.textContent = page.description;
-          link.append(description);
-        }
-        item.append(link);
+      const link = document.createElement('a');
+      link.className = 'pages-option';
+      link.href = page.url;
+      link.textContent = page.name;
+      if (page.description) {
+        const description = document.createElement('small');
+        description.textContent = page.description;
+        link.append(description);
       }
+      item.append(link);
       list.append(item);
     });
 
