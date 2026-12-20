@@ -162,22 +162,6 @@ body {
   pointer-events: none;
 }
 
-.companion-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-decoration: none;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
-  white-space: nowrap;
-}
-.companion-link:hover { filter: brightness(0.95); }
-
 .icon-btn {
   border: 1px solid var(--border-strong);
   background: var(--surface);
@@ -783,6 +767,7 @@ table.clinical-table th { color: var(--accent); }
   box-shadow: var(--shadow-md);
 }
 
+.pages-summary { margin: 0; padding: 9px 10px; color: var(--text-muted); font-size: 0.82rem; }
 .pages-options { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .pages-option, .pages-current-option {
   display: block;
@@ -795,7 +780,15 @@ table.clinical-table th { color: var(--accent); }
 }
 .pages-option:hover { color: var(--accent); background: var(--accent-soft); }
 .pages-current-option { color: var(--accent); font-weight: 800; }
-.pages-current-option small { margin-left: 6px; color: var(--text-muted); font-weight: 400; }
+.pages-option small, .pages-current-option small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.pages-current-option small { color: var(--accent); }
 .pages-message { margin: 0; padding: 9px 10px; color: var(--text-muted); font-size: 0.84rem; }
 .pages-retry {
   display: inline-flex;
@@ -841,9 +834,6 @@ table.clinical-table th { color: var(--accent); }
           >
           <span class="search-hint">/</span>
         </div>
-        <a id="companionNavLink" class="companion-link" href="./Aide_Clinique_Implantologie.html" title="Basculer vers le module Risques Médicaux & Implantologie">
-          Risques Implantologie ↗
-        </a>
         <button id="themeToggle" class="icon-btn" type="button" title="Basculer thème clair / sombre" aria-label="Basculer thème clair ou sombre">
           <span>◐</span>
         </button>
@@ -2386,8 +2376,6 @@ function initEvents() {
     document.documentElement.setAttribute('data-theme', next);
     safeSetStorage('implanto-theme', next);
   });
-
-  document.getElementById('companionNavLink').href = resolveCompanionUrl({});
 }
 
 initEvents();
@@ -2448,6 +2436,7 @@ renderPrescription();
           pages.push({
             name: repository.name,
             url: getPageUrl(repository),
+            description: typeof repository.description === 'string' ? repository.description : '',
           });
         }
       });
@@ -2487,13 +2476,27 @@ renderPrescription();
     const list = document.createElement('ul');
     list.className = 'pages-options';
 
-    pages.forEach((page) => {
+    const summary = document.createElement('p');
+    summary.className = 'pages-summary';
+    summary.textContent = `${pages.length} page${pages.length > 1 ? 's' : ''} publique${pages.length > 1 ? 's' : ''} détectée${pages.length > 1 ? 's' : ''}.`;
+    pagesDropdown.append(summary);
+
+    const orderedPages = currentPage
+      ? [currentPage, ...pages.filter((page) => page !== currentPage)]
+      : pages;
+
+    orderedPages.forEach((page) => {
       const item = document.createElement('li');
       if (page === currentPage) {
         const current = document.createElement('span');
         current.className = 'pages-current-option';
         current.setAttribute('aria-current', 'page');
         current.textContent = page.name;
+        if (page.description) {
+          const description = document.createElement('small');
+          description.textContent = page.description;
+          current.append(description);
+        }
         const label = document.createElement('small');
         label.textContent = 'Page actuelle';
         current.append(label);
@@ -2503,6 +2506,11 @@ renderPrescription();
         link.className = 'pages-option';
         link.href = page.url;
         link.textContent = page.name;
+        if (page.description) {
+          const description = document.createElement('small');
+          description.textContent = page.description;
+          link.append(description);
+        }
         item.append(link);
       }
       list.append(item);
