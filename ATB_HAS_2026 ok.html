@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ATB HAS 2026 — Prescription Bucco-Dentaire Adulte & Enfant</title>
   <meta name="description" content="Aide rapide à la prescription des antibiotiques en odontologie selon les recommandations HAS 2026 (prophylaxie, curatif, calcul pondéral et âge pédiatrique).">
-  <meta name="theme-color" content="#0f766e">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23ef4444'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='46' r='7' fill='%2322c55e'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#155e9b">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23155e9b'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23ef4444'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='46' r='7' fill='%2322c55e'/%3E%3C/svg%3E">
   <style>
 :root {
   --bg: #f8fafc;
@@ -795,6 +795,603 @@ table.clinical-table th { color: var(--accent); }
 }
 .pages-retry:hover { border-color: var(--accent-border); }
 
+/* Clinical decision-support design system */
+:root {
+  color-scheme: light;
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-alt: #f6f8fb;
+  --border: #dce4ee;
+  --border-strong: #aab8ca;
+  --text: #14263d;
+  --text-muted: #4c5d73;
+  --accent: #155e9b;
+  --accent-soft: #eaf3fb;
+  --accent-border: #b4d2ec;
+  --rouge: #b42318;
+  --rouge-bg: #fef3f2;
+  --rouge-border: #fecdca;
+  --rouge-text: #912018;
+  --orange: #8a4b08;
+  --orange-bg: #fff7e6;
+  --orange-border: #f3d08b;
+  --orange-text: #754400;
+  --vert: #167446;
+  --vert-bg: #ecfdf3;
+  --vert-border: #abefc6;
+  --vert-text: #05603a;
+  --brand-lime: #bfdbfe;
+  --brand-orange: #f59e0b;
+  --focus-ring: #2563eb;
+  --shadow-sm: 0 1px 3px rgba(20, 38, 61, 0.07), 0 1px 2px rgba(20, 38, 61, 0.04);
+  --shadow-md: 0 16px 36px rgba(20, 38, 61, 0.12);
+  --radius: 16px;
+  --radius-sm: 12px;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1726;
+  --surface: #162235;
+  --surface-alt: #1b2b41;
+  --border: #30445e;
+  --border-strong: #536a86;
+  --text: #edf4fb;
+  --text-muted: #b4c3d6;
+  --accent: #8ac5f0;
+  --accent-soft: #1c344b;
+  --accent-border: #365d7e;
+  --rouge: #f97066;
+  --rouge-bg: #401d20;
+  --rouge-border: #7a3034;
+  --rouge-text: #fda29b;
+  --orange: #f6c453;
+  --orange-bg: #382b12;
+  --orange-border: #69501e;
+  --orange-text: #fcd77a;
+  --vert: #75e0a7;
+  --vert-bg: #123525;
+  --vert-border: #246044;
+  --vert-text: #86efac;
+  --brand-lime: #9fc5ff;
+  --brand-orange: #ffbd66;
+  --focus-ring: #93c5fd;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 190px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+}
+
+button, input, select { font: inherit; }
+button, input, select, .rx-dose, .clinical-table { font-variant-numeric: tabular-nums; }
+.container { max-width: 1440px; padding-right: 24px; padding-left: 24px; }
+
+.app-header {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px);
+}
+.header-inner { min-height: 72px; padding-top: 12px; padding-bottom: 12px; }
+.brand-block { gap: 12px; }
+.brand-badge {
+  gap: 4px;
+  padding: 8px 6px;
+  border: 1px solid #263b55;
+  border-radius: 10px;
+  background: #14263d;
+}
+.brand-badge .dot { width: 9px; height: 9px; }
+.brand-badge .dot.red { background: #f97066; }
+.brand-badge .dot.orange { background: #f6c453; }
+.brand-badge .dot.green { background: #75e0a7; }
+.brand-eyebrow { color: var(--accent); letter-spacing: 0.09em; }
+.brand-block h1 {
+  color: var(--text);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+.header-actions { gap: 8px; }
+.quick-search-wrap { max-width: 460px; }
+.quick-search-wrap input {
+  min-height: 44px;
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.quick-search-wrap input::placeholder { color: var(--text-muted); opacity: 0.86; }
+.quick-search-wrap input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.search-hint { color: var(--text-muted); border-color: var(--border-strong); }
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+.main-nav { gap: 6px; padding-bottom: 8px; }
+.nav-tab {
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  transition: background 140ms ease, color 140ms ease;
+}
+.nav-tab:hover { color: var(--text); background: var(--surface-alt); }
+.nav-tab.is-active {
+  color: #ffffff;
+  background: var(--accent);
+  box-shadow: none;
+}
+html[data-theme='dark'] .nav-tab.is-active { color: #0b1c2b; }
+.pages-nav { padding-bottom: 10px; }
+.pages-menu > summary {
+  min-height: 36px;
+  border-color: var(--border);
+  border-radius: 9px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.pages-menu > summary:hover, .pages-menu[open] > summary {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.pages-menu summary:focus-visible { outline-color: var(--focus-ring); }
+.pages-dropdown { border-color: var(--border); }
+
+.app-main { padding-top: 20px; padding-bottom: 48px; }
+.legend-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px;
+  border-color: var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+.legend-item {
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+}
+.status-pill {
+  padding: 4px 8px;
+  font-size: 0.69rem;
+  letter-spacing: 0.015em;
+}
+.status-pill::before { width: 7px; height: 7px; }
+
+.calc-layout {
+  grid-template-columns: minmax(350px, 0.94fr) minmax(0, 1.06fr);
+  gap: 20px;
+  align-items: start;
+}
+.card, .sticky-result, .ref-card, .dir-card {
+  border-color: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card {
+  margin-bottom: 14px;
+  padding: 20px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.card h2, .ref-card h2 {
+  color: var(--text);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+.card-head { margin-bottom: 14px; }
+.card-head h2 { margin: 0; }
+.btn-primary, .btn-secondary {
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+.btn-primary { background: var(--accent); color: #ffffff; box-shadow: none; }
+html[data-theme='dark'] .btn-primary { color: #0b1c2b; }
+.btn-secondary { border-color: var(--border-strong); background: var(--surface); color: var(--text); }
+.btn-primary:hover, .btn-secondary:hover { filter: none; transform: translateY(-1px); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000000); }
+.btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.segmented {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-color: var(--border);
+  border-radius: 11px;
+  background: var(--surface-alt);
+}
+.segmented--age { margin-bottom: 14px; }
+.seg-btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.3;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+.seg-btn:hover { color: var(--text); background: var(--surface); }
+.seg-btn.is-active {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+html[data-theme='dark'] .seg-btn.is-active { color: var(--accent); }
+.pediatric-box {
+  margin-bottom: 14px;
+  padding: 14px;
+  border-color: var(--accent-border);
+  border-radius: 11px;
+  background: var(--accent-soft);
+}
+.ped-grid { gap: 14px; }
+.field-group { gap: 6px; margin-bottom: 12px; }
+.field-group label { color: var(--text); font-size: 0.82rem; font-weight: 650; }
+.field-group select, .field-group input[type="search"] {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-color: var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.field-group select:focus, .field-group input[type="search"]:focus {
+  border-color: var(--accent);
+  outline: 3px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.field-hint { color: var(--text-muted); font-size: 0.78rem; }
+.field-group--terrain { margin-top: 14px; }
+.range-row { gap: 12px; }
+.range-row input[type="range"] { accent-color: var(--accent); }
+.range-row input[type="number"] {
+  width: 82px;
+  min-height: 44px;
+  padding: 7px 9px;
+  border-color: var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 750;
+  text-align: center;
+}
+.ped-tag { padding: 5px 9px; border-color: var(--border-strong); background: var(--surface); }
+.ped-tag.warn { border-color: var(--orange-border); background: var(--orange-bg); color: var(--orange-text); }
+.toggle-grid { gap: 7px; margin-top: 10px; }
+.check-option {
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.check-option:hover { background: var(--surface-alt); }
+.check-option input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.check-option:has(#allergyCheck:checked) {
+  border-color: var(--rouge-border);
+  background: var(--rouge-bg);
+  color: var(--rouge-text);
+  font-weight: 700;
+}
+.check-option:has(#renalCheck:checked), .check-option:has(#pregnancyCheck:checked) {
+  border-color: var(--orange-border);
+  background: var(--orange-bg);
+  color: var(--orange-text);
+  font-weight: 700;
+}
+
+.situation-list {
+  max-height: min(52vh, 500px);
+  gap: 7px;
+  padding: 2px 4px 2px 1px;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.situation-btn {
+  position: relative;
+  min-height: 58px;
+  padding: 10px 12px 10px 15px;
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+.situation-btn:hover { border-color: var(--accent); background: var(--accent-soft); transform: none; }
+.situation-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.sit-cat { margin-bottom: 3px; color: var(--accent); font-size: 0.68rem; letter-spacing: 0.055em; }
+.sit-title { color: var(--text); font-size: 0.86rem; line-height: 1.4; }
+
+.calc-output { min-width: 0; }
+.sticky-result {
+  position: sticky;
+  top: 184px;
+  padding: 20px;
+  border-color: var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.sticky-result:has(.verdict-banner.rouge) { border-color: var(--rouge-border); }
+.sticky-result:has(.verdict-banner.orange) { border-color: var(--orange-border); }
+.sticky-result:has(.verdict-banner.vert) { border-color: var(--vert-border); }
+.verdict-banner {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 13px 15px;
+  border: 1px solid;
+  border-radius: 11px;
+}
+.verdict-banner.rouge { border-left: 5px solid var(--rouge); }
+.verdict-banner.orange { border-left: 5px solid var(--orange); }
+.verdict-banner.vert { border-left: 5px solid var(--vert); }
+.traffic-svg { width: 28px; height: 64px; }
+.verdict-badge-label { margin-bottom: 3px; font-size: 0.7rem; letter-spacing: 0.055em; }
+.verdict-title {
+  color: inherit;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: 1.16rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.patient-context {
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+.context-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px; }
+.context-item { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.context-item > span { color: var(--text-muted); font-size: 0.69rem; font-weight: 750; letter-spacing: 0.055em; text-transform: uppercase; }
+.context-item > strong { color: var(--text); font-size: 0.82rem; line-height: 1.35; overflow-wrap: anywhere; }
+.context-item--situation { grid-column: 1 / -1; }
+.safety-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.safety-flag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 4px 8px;
+  border: 1px solid;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.safety-flag--critical { border-color: var(--rouge-border); background: var(--rouge-bg); color: var(--rouge-text); }
+.safety-flag--caution { border-color: var(--orange-border); background: var(--orange-bg); color: var(--orange-text); }
+.safety-flag--clear { border-color: var(--vert-border); background: var(--vert-bg); color: var(--vert-text); }
+.decision-summary { margin: 0 0 16px; color: var(--text); font-size: 0.91rem; line-height: 1.55; }
+.prescription-section { margin: 0 0 16px; }
+.prescription-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 9px;
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 0.87rem;
+  font-weight: 750;
+}
+.prescription-section-title span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.rx-card {
+  margin-bottom: 9px;
+  padding: 14px;
+  border-color: var(--accent-border);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.rx-card.is-alternative {
+  border-color: var(--border);
+  background: var(--surface-alt);
+}
+.rx-drug-head { align-items: flex-start; }
+.rx-drug-head strong { color: var(--text); font-size: 0.95rem; line-height: 1.35; }
+.amm-tag { padding: 3px 7px; }
+.rx-dose {
+  margin: 8px 0 6px;
+  color: var(--text);
+  font-size: clamp(1rem, 1.25vw, 1.16rem);
+  font-weight: 780;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.rx-formula { color: var(--text-muted); font-size: 0.79rem; line-height: 1.45; }
+.rx-calculation {
+  margin: 8px 0 6px;
+  padding: 7px 9px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.rx-route { margin: 0; }
+.clinical-block {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+.clinical-block h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 0.79rem;
+  font-weight: 750;
+}
+.clinical-block.alert-rouge { border-color: var(--rouge-border); background: var(--rouge-bg); }
+.clinical-block.alert-rouge h3 { color: var(--rouge-text); }
+.clinical-detail { margin: 0; color: var(--text); font-size: 0.83rem; line-height: 1.5; }
+.clinical-list { color: var(--text); font-size: 0.82rem; line-height: 1.5; }
+.clinical-list li + li { margin-top: 5px; }
+.result-actions { gap: 8px; margin-top: 14px; padding-top: 12px; }
+
+.directory-toolbar { margin-bottom: 14px; }
+.meta-caption { color: var(--text-muted); }
+.directory-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+.dir-card, .ref-card { padding: 18px; }
+.dir-card { gap: 8px; }
+.dir-card h3 { color: var(--text); font-size: 0.95rem; line-height: 1.4; }
+.dir-card p { color: var(--text-muted); line-height: 1.5; }
+.dir-card:hover { border-color: var(--accent-border); box-shadow: var(--shadow-sm); transform: none; }
+.dir-apply-btn { width: 100%; }
+.references-grid { gap: 14px; }
+.ref-card h2 { margin-bottom: 12px; }
+.clinical-table { color: var(--text); }
+.clinical-table th { background: var(--surface-alt); color: var(--text); }
+.clinical-table th, .clinical-table td { border-color: var(--border); }
+.app-footer {
+  padding-top: 20px;
+  padding-bottom: 32px;
+  border-color: var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.app-footer strong { color: var(--text); }
+.app-footer .disclaimer {
+  max-width: none;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--orange-border);
+  border-radius: 10px;
+  background: var(--orange-bg);
+  color: var(--orange-text);
+  font-size: 0.78rem;
+}
+.toast { right: 24px; bottom: 24px; border: 1px solid var(--border-strong); background: var(--text); color: var(--surface); }
+
+:where(button, a, input, select, summary):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 920px) {
+  .calc-layout { grid-template-columns: minmax(0, 1fr); }
+  .sticky-result { position: static; }
+  .header-actions { max-width: none; }
+  .app-main { padding-top: 16px; }
+}
+
+@media (max-width: 600px) {
+  .container { padding-right: 16px; padding-left: 16px; }
+  .header-inner { gap: 10px; }
+  .brand-block { width: auto; }
+  .brand-block h1 { font-size: 1.05rem; }
+  .header-actions { width: 100%; gap: 8px; }
+  .quick-search-wrap { flex: 1; min-width: 0; }
+  .quick-search-wrap input { font-size: 0.86rem; }
+  .main-nav { gap: 3px; padding-bottom: 7px; }
+  .nav-tab { min-height: 40px; padding: 8px 9px; font-size: 0.75rem; }
+  .pages-nav { padding-bottom: 9px; }
+  .app-main { padding-top: 12px; padding-bottom: 32px; }
+  .legend-bar { grid-template-columns: 1fr; gap: 4px; padding: 8px; }
+  .legend-item { justify-content: flex-start; padding: 4px; }
+  .card, .sticky-result, .ref-card, .dir-card { padding: 15px; }
+  .card-head { align-items: flex-start; }
+  .segmented:not(.segmented--age) { grid-template-columns: 1fr; }
+  .segmented--age { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .segmented--age .seg-btn { padding-right: 5px; padding-left: 5px; font-size: 0.78rem; }
+  .ped-grid { grid-template-columns: 1fr; }
+  .range-row input[type="range"] { min-width: 0; }
+  .check-option { min-height: 48px; }
+  .situation-list { max-height: 46vh; }
+  .sticky-result { position: static; }
+  .context-grid { gap: 9px; }
+  .context-item--situation { grid-column: 1 / -1; }
+  .verdict-title { font-size: 1.05rem; }
+  .rx-dose { font-size: 1rem; }
+  .result-actions > * { flex: 1 1 100%; }
+  .app-footer { padding-bottom: 24px; }
+  .toast { right: 16px; bottom: 16px; max-width: calc(100vw - 32px); }
+}
+
+@media (max-width: 380px) {
+  .brand-badge { display: none; }
+  .nav-tab { padding-right: 7px; padding-left: 7px; font-size: 0.71rem; }
+  .context-grid { grid-template-columns: 1fr; }
+  .context-item--situation { grid-column: auto; }
+}
+
+@media (max-height: 760px) and (min-width: 921px) {
+  .sticky-result { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root { color-scheme: light; --bg: #ffffff; --surface: #ffffff; --surface-alt: #ffffff; --text: #000000; --text-muted: #333333; }
+  body { background: #ffffff; color: #000000; }
+  .app-header, .legend-bar, .calc-inputs, .result-actions, .app-footer { display: none !important; }
+  .tab-panel { display: none !important; }
+  .tab-panel.is-active { display: block !important; }
+  .calc-layout { grid-template-columns: 1fr !important; }
+  .sticky-result { position: static; border: none; box-shadow: none; padding: 0; }
+  .patient-context, .clinical-block, .rx-card { break-inside: avoid; }
+}
+
 </style>
 </head>
 <body>
@@ -821,7 +1418,7 @@ table.clinical-table th { color: var(--accent); }
             aria-label="Rechercher une molécule ou recommandation"
             autocomplete="off"
           >
-          <span class="search-hint">/</span>
+          <span id="searchHint" class="search-hint" aria-hidden="true">/</span>
         </div>
         <button id="themeToggle" class="icon-btn" type="button" title="Basculer thème clair / sombre" aria-label="Basculer thème clair ou sombre">
           <span>◐</span>
@@ -879,16 +1476,16 @@ table.clinical-table th { color: var(--accent); }
               <button id="resetCalcBtn" class="btn-secondary" type="button">Réinitialiser</button>
             </div>
             <div class="segmented" role="group" aria-label="Type de prescription">
-              <button id="modeProphBtn" class="seg-btn is-active" data-mode="prophylaxie" type="button">Antibioprophylaxie (Pré-op)</button>
-              <button id="modeCurBtn" class="seg-btn" data-mode="curatif" type="button">Antibiothérapie curative</button>
+              <button id="modeProphBtn" class="seg-btn is-active" data-mode="prophylaxie" type="button" aria-pressed="true">Antibioprophylaxie (Pré-op)</button>
+              <button id="modeCurBtn" class="seg-btn" data-mode="curatif" type="button" aria-pressed="false">Antibiothérapie curative</button>
             </div>
           </div>
 
           <div class="card">
             <h2>2. Profil patient (Adulte / Enfant, Poids &amp; Âge)</h2>
-            <div class="segmented" role="group" aria-label="Catégorie d'âge" style="margin-bottom: 12px;">
-              <button id="ageAdultBtn" class="seg-btn is-active" data-age-type="adulte" type="button">Adulte</button>
-              <button id="ageChildBtn" class="seg-btn" data-age-type="enfant" type="button">Enfant (&lt; 18 ans)</button>
+            <div class="segmented segmented--age" role="group" aria-label="Catégorie d'âge">
+              <button id="ageAdultBtn" class="seg-btn is-active" data-age-type="adulte" type="button" aria-pressed="true">Adulte</button>
+              <button id="ageChildBtn" class="seg-btn" data-age-type="enfant" type="button" aria-pressed="false">Enfant (&lt; 18 ans)</button>
             </div>
 
             <div id="pediatricControls" class="pediatric-box hidden">
@@ -911,7 +1508,7 @@ table.clinical-table th { color: var(--accent); }
               <div id="pediatricBadges" class="ped-badges"></div>
             </div>
 
-            <div class="field-group" style="margin-top: 12px;">
+            <div class="field-group field-group--terrain">
               <label for="terrainSelect">Terrain médical du patient</label>
               <select id="terrainSelect"></select>
               <p id="terrainHint" class="field-hint"></p>
@@ -1903,9 +2500,13 @@ function hydrateFromUrl() {
 function syncInputControls() {
   document.getElementById('modeProphBtn').classList.toggle('is-active', state.mode === 'prophylaxie');
   document.getElementById('modeCurBtn').classList.toggle('is-active', state.mode === 'curatif');
+  document.getElementById('modeProphBtn').setAttribute('aria-pressed', String(state.mode === 'prophylaxie'));
+  document.getElementById('modeCurBtn').setAttribute('aria-pressed', String(state.mode === 'curatif'));
 
   document.getElementById('ageAdultBtn').classList.toggle('is-active', !state.isChild);
   document.getElementById('ageChildBtn').classList.toggle('is-active', state.isChild);
+  document.getElementById('ageAdultBtn').setAttribute('aria-pressed', String(!state.isChild));
+  document.getElementById('ageChildBtn').setAttribute('aria-pressed', String(state.isChild));
   document.getElementById('pediatricControls').classList.toggle('hidden', !state.isChild);
 
   document.getElementById('weightRange').value = String(Math.min(70, Math.round(state.weightKg)));
@@ -1958,7 +2559,7 @@ function renderSituationsList() {
   }
 
   container.innerHTML = filtered.map((s) => `
-    <button class="situation-btn ${s.id === state.situationId ? 'is-selected' : ''}" type="button" data-sit="${escapeHtml(s.id)}">
+    <button class="situation-btn ${s.id === state.situationId ? 'is-selected' : ''}" type="button" data-sit="${escapeHtml(s.id)}" aria-pressed="${s.id === state.situationId}">
       <span class="sit-cat">${escapeHtml(s.category)}</span>
       <span class="sit-title">${escapeHtml(s.title)}</span>
     </button>
@@ -1975,14 +2576,14 @@ function renderSituationsList() {
 
 function renderDrugBox(drug, isAlt = false) {
   return `
-    <div class="rx-card" style="${isAlt ? 'opacity:0.92;background:var(--surface-alt);border-color:var(--border-strong);' : ''}">
+    <div class="rx-card${isAlt ? ' is-alternative' : ''}">
       <div class="rx-drug-head">
         <strong>${escapeHtml(drug.name)}</strong>
         ${drug.horsAmm ? '<span class="amm-tag">Hors AMM</span>' : ''}
       </div>
       <p class="rx-dose">${escapeHtml(drug.computedText)}</p>
-      ${drug.formulaDetail ? `<p class="rx-formula">Calcul pondéral : ${escapeHtml(drug.formulaDetail)}</p>` : ''}
-      <p class="rx-formula">${escapeHtml(drug.route)}${state.isChild ? ` · ${escapeHtml(drug.pediatricFormNote)}` : ''}</p>
+      ${drug.formulaDetail ? `<p class="rx-formula rx-calculation">Calcul pondéral : ${escapeHtml(drug.formulaDetail)}</p>` : ''}
+      <p class="rx-formula rx-route">${escapeHtml(drug.route)}${state.isChild ? ` · ${escapeHtml(drug.pediatricFormNote)}` : ''}</p>
     </div>
   `;
 }
@@ -2003,6 +2604,12 @@ function renderPrescription() {
   const patientSummary = state.isChild
     ? `Enfant (${state.ageYears} ans · ${state.weightKg} kg)`
     : 'Adulte';
+  const terrainLabel = TERRAINS.find((terrain) => terrain.id === state.terrain)?.label ?? state.terrain;
+  const activeFlags = [
+    state.allergy ? '<span class="safety-flag safety-flag--critical">Allergie β-lactamines</span>' : '',
+    state.renalImpairment ? '<span class="safety-flag safety-flag--caution">DFG &lt; 30 ml/min</span>' : '',
+    state.pregnancy ? '<span class="safety-flag safety-flag--caution">Grossesse / allaitement · CRAT</span>' : ''
+  ].filter(Boolean);
 
   const card = document.getElementById('prescriptionCard');
   card.innerHTML = `
@@ -2014,36 +2621,52 @@ function renderPrescription() {
       </div>
     </div>
 
-    <p class="meta-caption" style="margin:0 0 12px;">
-      <strong>Patient :</strong> ${escapeHtml(patientSummary)}${state.allergy ? ' · Allergie β-lactamines' : ''} · <strong>Situation :</strong> ${escapeHtml(res.situationTitle)}
-    </p>
+    <div class="patient-context">
+      <div class="context-grid">
+        <div class="context-item">
+          <span>Patient</span>
+          <strong>${escapeHtml(patientSummary)}</strong>
+        </div>
+        <div class="context-item">
+          <span>Terrain</span>
+          <strong>${escapeHtml(terrainLabel)}</strong>
+        </div>
+        <div class="context-item context-item--situation">
+          <span>Situation</span>
+          <strong>${escapeHtml(res.situationTitle)}</strong>
+        </div>
+      </div>
+      <div class="safety-flags" role="group" aria-label="Drapeaux de sécurité actifs">
+        ${activeFlags.length ? activeFlags.join('') : '<span class="safety-flag safety-flag--clear">Aucun drapeau de sécurité actif</span>'}
+      </div>
+    </div>
 
-    <p style="margin:0 0 14px;font-size:0.92rem;">${escapeHtml(res.summary)}</p>
+    <p class="decision-summary">${escapeHtml(res.summary)}</p>
 
     ${res.primaryDrugs.length > 0 ? `
-      <div style="margin-bottom:14px;">
-        <h4 style="margin:0 0 8px;font-size:0.8rem;text-transform:uppercase;color:var(--accent);">Prescription recommandée (1re intention adaptée)</h4>
+      <div class="prescription-section">
+        <h3 class="prescription-section-title">Prescription recommandée <span>1re intention adaptée</span></h3>
         ${res.primaryDrugs.map((d) => renderDrugBox(d, false)).join('')}
       </div>
     ` : ''}
 
     ${res.alternativeDrugs.length > 0 ? `
-      <div style="margin-bottom:14px;">
-        <h4 style="margin:0 0 8px;font-size:0.8rem;text-transform:uppercase;color:var(--text-muted);">Alternative(s)</h4>
+      <div class="prescription-section prescription-section--alternative">
+        <h3 class="prescription-section-title">Alternative(s)</h3>
         ${res.alternativeDrugs.map((d) => renderDrugBox(d, true)).join('')}
       </div>
     ` : ''}
 
     ${res.antisepsis ? `
       <div class="clinical-block">
-        <h4>Antisepsie locale</h4>
-        <p style="margin:0;font-size:0.87rem;">${escapeHtml(res.antisepsis)}</p>
+        <h3>Antisepsie locale</h3>
+        <p class="clinical-detail">${escapeHtml(res.antisepsis)}</p>
       </div>
     ` : ''}
 
     ${res.localGestures.length > 0 ? `
       <div class="clinical-block">
-        <h4>Geste étiologique &amp; Conduite locale</h4>
+        <h3>Geste étiologique &amp; Conduite locale</h3>
         <ul class="clinical-list">
           ${res.localGestures.map((g) => `<li>${escapeHtml(g)}</li>`).join('')}
         </ul>
@@ -2052,7 +2675,7 @@ function renderPrescription() {
 
     ${res.warnings.length > 0 ? `
       <div class="clinical-block ${res.level === 'rouge' ? 'alert-rouge' : ''}">
-        <h4>Vigilances HAS 2026</h4>
+        <h3>Vigilances HAS 2026</h3>
         <ul class="clinical-list">
           ${res.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
         </ul>
@@ -2345,7 +2968,9 @@ function initEvents() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+    const activeElement = document.activeElement;
+    const isEditing = activeElement?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeElement?.tagName);
+    if (e.key === '/' && !isEditing && !e.altKey && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
       searchInput.focus();
     }
